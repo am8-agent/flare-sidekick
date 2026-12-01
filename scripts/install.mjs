@@ -1,4 +1,4 @@
-import { access, copyFile, mkdir } from "node:fs/promises";
+import { access, copyFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const vault = process.argv[2] ?? process.env.OBSIDIAN_VAULT;
@@ -8,7 +8,8 @@ if (!vault) {
 	process.exit(1);
 }
 
-const destination = path.join(vault, ".obsidian", "plugins", "flare-voice-notes");
+const manifest = JSON.parse(await readFile("manifest.json", "utf8"));
+const destination = path.join(vault, ".obsidian", "plugins", manifest.id);
 await mkdir(destination, { recursive: true });
 
 for (const file of ["main.js", "manifest.json", "versions.json"]) {
@@ -24,5 +25,5 @@ for (const file of ["main.js", "manifest.json", "versions.json"]) {
 	await copyFile(file, path.join(destination, file));
 }
 
-console.log(`Copied Flare Voice Notes into ${destination}`);
+console.log(`Copied ${manifest.name} into ${destination}`);
 console.log("Reload Obsidian, then enable it in Settings, Community plugins.");

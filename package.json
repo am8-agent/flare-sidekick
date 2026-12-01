@@ -1,7 +1,7 @@
 {
-	"name": "flare-voice-notes",
+	"name": "flare-sidekick",
 	"version": "0.1.0",
-	"description": "Obsidian companion plugin that embeds Flare voice notes into their daily notes.",
+	"description": "Obsidian companion for Flare that embeds voice notes into their daily notes.",
 	"private": true,
 	"type": "module",
 	"main": "main.js",
@@ -15,7 +15,8 @@
 	"keywords": [
 		"obsidian",
 		"flare",
-		"voice-notes"
+		"voice-notes",
+		"flare-sidekick"
 	],
 	"license": "MIT",
 	"devDependencies": {

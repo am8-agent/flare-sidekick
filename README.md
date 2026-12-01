@@ -1,4 +1,4 @@
-# Flare Voice Notes
+# Flare Sidekick
 
 An Obsidian plugin that embeds each Flare voice note into the daily note for the
 day it was recorded, once, under a single heading.
@@ -9,11 +9,11 @@ works out the recording date, and adds `![[2026-08-30_22-05-14]]` to
 `Notes/Daily/2026-08-30.md`. It is the Obsidian side of the capture loop, so the
 day's spoken notes are readable in context without any manual linking.
 
-The plugin lives in its own repository, `flowforestcom/flare-voice-notes`,
-because Obsidian plugins are distributed independently of the Android app in
-`flowforestcom/flare`. It replaces the older launchd job that ran
-`~/bin/append-voice-notes.py` every 15 minutes through the Obsidian CLI. Nothing
-outside Obsidian is needed any more.
+The plugin lives in its own repository, `flowforestcom/flare-sidekick`, inside
+the `flowforest` workspace next to Flare, because Obsidian plugins are
+distributed independently of the Android app in `flowforestcom/flare`. It
+replaces the older launchd job that ran `~/bin/append-voice-notes.py` every 15
+minutes through the Obsidian CLI. Nothing outside Obsidian is needed any more.
 
 ## Install
 
@@ -21,15 +21,15 @@ The plugin is not in the community store yet. Clone the repository, build it and
 copy it into a vault:
 
 ```sh
-git clone https://github.com/flowforestcom/flare-voice-notes.git
-cd flare-voice-notes
+git clone https://github.com/flowforestcom/flare-sidekick.git
+cd flare-sidekick
 npm install
 npm run build
 npm run install:vault -- /path/to/your/vault
 ```
 
 Then open the vault, go to **Settings → Community plugins**, reload if needed,
-and enable **Flare Voice Notes**.
+and enable **Flare Sidekick**.
 
 To update, pull, run the build and install commands again, then reload the plugin
 in Obsidian. Releases on the repository attach `main.js`, `manifest.json` and

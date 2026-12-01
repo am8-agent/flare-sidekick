@@ -75,8 +75,8 @@ export default class FlareVoiceNotesPlugin extends Plugin {
 				}
 			} catch (error) {
 				const message = error instanceof Error ? error.message : String(error);
-				new Notice(`Flare Voice Notes: ${message}`);
-				console.error("Flare Voice Notes: reconciliation failed", error);
+				new Notice(`Flare Sidekick: ${message}`);
+				console.error("Flare Sidekick: reconciliation failed", error);
 			}
 		});
 	}
@@ -100,10 +100,10 @@ export default class FlareVoiceNotesPlugin extends Plugin {
 				try {
 					const outcome = await embedVoiceNote(this.app, file, this.settings);
 					if (outcome === "embedded" || outcome === "created") {
-						console.debug(`Flare Voice Notes: ${outcome} for ${file.path}`);
+						console.debug(`Flare Sidekick: ${outcome} for ${file.path}`);
 					}
 				} catch (error) {
-					console.error(`Flare Voice Notes: failed to embed ${file.path}`, error);
+					console.error(`Flare Sidekick: failed to embed ${file.path}`, error);
 				}
 			});
 		}, DEBOUNCE_MS);
@@ -113,7 +113,7 @@ export default class FlareVoiceNotesPlugin extends Plugin {
 
 	private enqueue(task: () => Promise<void>): void {
 		this.writes = this.writes.then(task).catch((error) => {
-			console.error("Flare Voice Notes: queued task failed", error);
+			console.error("Flare Sidekick: queued task failed", error);
 		});
 	}
 }

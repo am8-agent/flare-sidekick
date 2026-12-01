@@ -12,7 +12,7 @@ export class FlareVoiceNotesSettingTab extends PluginSettingTab {
 	display(): void {
 		const { containerEl } = this;
 		containerEl.empty();
-		containerEl.createEl("h2", { text: "Flare voice notes" });
+		containerEl.createEl("h2", { text: "Flare Sidekick" });
 
 		new Setting(containerEl)
 			.setName("Voice notes folder")

@@ -242,7 +242,7 @@ export async function embedAllVoiceNotes(
 					break;
 				case "no-date":
 					summary.noDate += 1;
-					console.warn(`Flare Voice Notes: no date found for ${file.path}, skipped`);
+					console.warn(`Flare Sidekick: no date found for ${file.path}, skipped`);
 					break;
 				case "daily-note-missing":
 					summary.dailyNoteMissing += 1;
@@ -256,7 +256,7 @@ export async function embedAllVoiceNotes(
 			}
 		} catch (error) {
 			summary.errors += 1;
-			console.error(`Flare Voice Notes: failed to embed ${file.path}`, error);
+			console.error(`Flare Sidekick: failed to embed ${file.path}`, error);
 		}
 	}
 

@@ -81,11 +81,13 @@ square-bracket escapes; weekly notes are out of scope.
 
 ## Repository layout
 
-The plugin is a standalone repository because distribution and release cadence
-differ from the Android app: Obsidian plugins need a public repository with
-`manifest.json` at the root and release assets, while Flare's repository is
-private and builds an APK. The Android app remains in `flowforestcom/flare` and
-only depends on the file format documented in `docs/storage-spec.md` there.
+The plugin repository lives inside the `flowforest` workspace next to the app
+repositories, but keeps its own git history and release cadence because
+distribution differs from the Android app: Obsidian plugins need a public
+repository with `manifest.json` at the root and release assets, while Flare's
+repository is private and builds an APK. The Android app remains in
+`flowforestcom/flare` and only depends on the file format documented in
+`docs/storage-spec.md` there.
 
 ## Parity with the old script
 
